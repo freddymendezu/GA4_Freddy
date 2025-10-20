@@ -69,13 +69,66 @@ I used the following command:
      
    ```bash
    -touch scripts/trimgalore.sh
+   -git add .
+   -git commit -m "Setting up Part A"
    
    ```
      
 The output was:
      
    ```
-  trimgalore.sh was created inside the scripts folder.
+  -trimgalore.sh was created inside the scripts folder.
+  -[main (root-commit) 4bc2ae0] Setting up Part A
+ 49 files changed, 422 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 README.md
+ create mode 100644 data/ERR10802863_R1.fastq.gz
+ create mode 100644 data/ERR10802863_R2.fastq.gz
+ create mode 100644 data/ERR10802863_R2_fastqc.html
+ create mode 100644 data/ERR10802863_R2_fastqc.zip
+ create mode 100644 data/ERR10802864_R1.fastq.gz
+ create mode 100644 data/ERR10802864_R2.fastq.gz
+ create mode 100644 data/ERR10802865_R1.fastq.gz
+ create mode 100644 data/ERR10802865_R2.fastq.gz
+ create mode 100644 data/ERR10802866_R1.fastq.gz
+ create mode 100644 data/ERR10802866_R2.fastq.gz
+ create mode 100644 data/ERR10802867_R1.fastq.gz
+ create mode 100644 data/ERR10802867_R2.fastq.gz
+ create mode 100644 data/ERR10802868_R1.fastq.gz
+ create mode 100644 data/ERR10802868_R2.fastq.gz
+ create mode 100644 data/ERR10802869_R1.fastq.gz
+ create mode 100644 data/ERR10802869_R2.fastq.gz
+ create mode 100644 data/ERR10802870_R1.fastq.gz
+ create mode 100644 data/ERR10802870_R2.fastq.gz
+ create mode 100644 data/ERR10802871_R1.fastq.gz
+ create mode 100644 data/ERR10802871_R2.fastq.gz
+ create mode 100644 data/ERR10802874_R1.fastq.gz
+ create mode 100644 data/ERR10802874_R2.fastq.gz
+ create mode 100644 data/ERR10802875_R1.fastq.gz
+ create mode 100644 data/ERR10802875_R2.fastq.gz
+ create mode 100644 data/ERR10802876_R1.fastq.gz
+ create mode 100644 data/ERR10802876_R2.fastq.gz
+ create mode 100644 data/ERR10802877_R1.fastq.gz
+ create mode 100644 data/ERR10802877_R2.fastq.gz
+ create mode 100644 data/ERR10802878_R1.fastq.gz
+ create mode 100644 data/ERR10802878_R2.fastq.gz
+ create mode 100644 data/ERR10802879_R1.fastq.gz
+ create mode 100644 data/ERR10802879_R2.fastq.gz
+ create mode 100644 data/ERR10802880_R1.fastq.gz
+ create mode 100644 data/ERR10802880_R2.fastq.gz
+ create mode 100644 data/ERR10802881_R1.fastq.gz
+ create mode 100644 data/ERR10802881_R2.fastq.gz
+ create mode 100644 data/ERR10802882_R1.fastq.gz
+ create mode 100644 data/ERR10802882_R2.fastq.gz
+ create mode 100644 data/ERR10802883_R1.fastq.gz
+ create mode 100644 data/ERR10802883_R2.fastq.gz
+ create mode 100644 data/ERR10802884_R1.fastq.gz
+ create mode 100644 data/ERR10802884_R2.fastq.gz
+ create mode 100644 data/ERR10802885_R1.fastq.gz
+ create mode 100644 data/ERR10802885_R2.fastq.gz
+ create mode 100644 data/ERR10802886_R1.fastq.gz
+ create mode 100644 data/ERR10802886_R2.fastq.gz
+ create mode 100644 scripts/trimgalore.sh
 ```
 
 
@@ -136,12 +189,12 @@ The output was:
 I used the following command:
      
    ```bash
-   sbatch scripts/trimgalore.sh data/ERR10802863_1.fastq.gz data/ERR10802863_2.fastq.gz results/trim_ERR10802863
+   sbatch scripts/trimgalore.sh data/ERR10802863_R1.fastq.gz data/ERR10802863_R2.fastq.gz results/trim_ERR10802863
    ```
 The output was:
      
    ```
-  Submitted batch job 37842738
+  Submitted batch job 37875095
    ```
    
 9. Monitor the job, and when it’s done, check that everything went well (if it didn’t, redo until you get it right). In your README.md, explain your monitoring and checking process. Then, remove all outputs (Slurm log files and TrimGalore output files) produced by this test-run.
@@ -150,28 +203,59 @@ I used the following command:
      
    ```bash
    - squeue -u $USER -l 
-   - ls -lh results/
-   - tail 
+   -ls
+   - tail trim-galore-*.log
+   - ls results/trim_ERR10802863
+   
+   To remove
+   -rm -r results/trim_ERR10802863
+   -rm trim-galore-*.log
+
    ```
      
 The output was:
      
    ```
-   - Fri Oct 17 13:50:49 2025
+   - Sun Oct 19 19:15:53 2025
              JOBID PARTITION     NAME     USER    STATE       TIME TIME_LIMI  NODES NODELIST(REASON)
-          37842459       cpu ondemand mendezur  RUNNING    2:26:47   4:00:00      1 p0223
-    - total 512
+          37874621       cpu ondemand mendezur  RUNNING    1:22:28   4:00:00      1 p0224
+    - data  README.md  results  scripts  trim-galore-37875095.log
+    - ==> trim-galore-37875068.log <==
+
+igzip command line interface 2.31.0
+igzip detected. Using igzip for decompressing
+
+No quality encoding type selected. Assuming that the data provided uses Sanger encoded Phred scores (default)
+
+Output will be written into the directory: /fs/ess/PAS2880/users/mendezurbano2/GA4_Final/results/trim_ERR10802863/
+igzip: Failed to open data/ERR10802863_1.fastq.gz : No such file or directory
+Input file 'data/ERR10802863_1.fastq.gz' seems to be completely empty. Consider respecifying!
+
+
+==> trim-galore-37875095.log <==
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+
+                        Quality-/Adapter-/RRBS-/Speciality-Trimming
+                                [powered by Cutadapt]
+                                  version 0.6.10
+
+                               Last update: 02 02 2023
+
+# Successfully finished script trimgalore.sh
+Sun Oct 19 07:15:15 PM EDT 2025
 drwxrwx---+ 2 mendezurbano2 PAS2880 4.0K Oct 17 13:33 trim_ERR10802863
-    -(My job seems to be and succeeded. First I can see that the job is running, is in my user and it is in the time I specified. Besides that, I checked using the command ls to make sure my log was there. And then I checked the marker line to see if the line that indicate my job was successfully printed.
+- ERR10802863_R1.fastq.gz_trimming_report.txt  ERR10802863_R1_val_1_fastqc.zip  ERR10802863_R2.fastq.gz_trimming_report.txt  ERR10802863_R2_val_2_fastqc.zip
+ERR10802863_R1_val_1_fastqc.html             ERR10802863_R1_val_1.fq.gz       ERR10802863_R2_val_2_fastqc.html             ERR10802863_R2_val_2.fq.gz
+    -(My job seems to be and succeeded. First I can see that the job is running, is in my user and it is in the time I specified. Besides that, I checked the output files using the command ls to make sure my log was there. And then I checked the marker line to see if the line that indicate my job was successfully printed.
+
+    -I removed all the outputs.
    ```
 10. Illumina sequencing uses colors to distinguish between nucleotides as they are being added during the sequencing-by-synthesis process. However, newer Illumina machines (Nextseq and Novaseq) use a different color chemistry than older ones, and this newer chemistry suffers from an artefact that can erroneously produce strings of Gs (“poly-G”) with high quality scores. Those Gs should really be Ns instead, and occur especially at the end of reverse (R2) reads.
 In the FastQC outputs for the R2 file that you just produced with TrimGalore (recall that it runs FastQC after trimmming!), do you see any evidence for this problem? Explain.
 
 
-
-     
    ```bash
-The FastQC report for R2 shows a strong G bias at read ends, indicating a poly-G artifact typical of newer Illumina platforms.
+Yes, we can see evidence of the poly-G since in our per base sequence quality we saw that the quality drops in the red zone, indicating poor quality. Also, the per base content showed the G lines spikes much more at the end. Finally the GC distribution normal shape.
    ```
      
 
